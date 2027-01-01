@@ -276,7 +276,7 @@ Claude Haiku 5.5 judged.
 
 ## Command reference
 
-For **0.2.104**. `blimp --help` lists the commands and `blimp COMMAND --help` a command's options.
+For **0.2.105**. `blimp --help` lists the commands and `blimp COMMAND --help` a command's options.
 Add `--dry` to login, logout, install, connect, disconnect, account, settings NAME VALUE, update or uninstall
 to see what it would change.
 

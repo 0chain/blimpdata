@@ -12,7 +12,7 @@ fewer tokens repeating yourself and more on getting things done.
 |---|---|
 | [42 everyday tasks in Codex](#42-task-test) | 2.6x fewer tokens (price-weighted) |
 | [10 tasks through the Claude API](#api-cost-test) | 2.9x lower cost |
-| [LongMemEval](#longmemeval-and-locomo) | 98.2% of 500 questions |
+| [LongMemEval-S](#longmemeval-and-locomo) | 98.0% of 500 questions |
 | [LoCoMo](#longmemeval-and-locomo) | 92.6% of 1,986 questions |
 
 [Get started](https://blimpdata.ai/get-started) · [Use it with the CLI](#use-it-with-claude-code-and-codex) · [Use it with the API](#use-it-with-the-api) · [Test results](#test-results) · [Privacy](#privacy) · [Command reference](#command-reference)
@@ -238,35 +238,37 @@ reports at Claude API list prices. **With Blimp the cost was 2.9x lower.**
 
 ### LongMemEval and LoCoMo
 
-Two public benchmarks for memory across many conversations, 27 and 28 December 2026. Claude Opus 5.6 answered with Blimp's memory and
-Claude Haiku 5.5 judged.
+Claude Opus 5.6 answered at medium effort with Blimp 0.2.105. Claude Haiku 5.5 graded every answer.
+For LongMemEval-S, we used Haiku with thinking enabled in place of the official GPT-4o judge.
 
-| Benchmark | Questions | Correct | Score |
-|---|---:|---:|---:|
-| LongMemEval | 500 | 491 | 98.2% |
-| LoCoMo | 1,986 | 1,839 | 92.6% |
+| Benchmark | Questions | Correct | Score | Median latency | p95 latency |
+|---|---:|---:|---:|---:|---:|
+| LongMemEval-S | 500 | 490 | 98.0% | 9.8 s | 19.0 s |
+| LoCoMo | 1,986 | 1,840 | 92.6% | 5.7 s | 16.8 s |
 
-**LongMemEval by question type**
+**LongMemEval-S by question type**
 
 | Type | Questions | Correct | Score |
 |---|---:|---:|---:|
-| Knowledge update | 72 | 72 | 100.0% |
 | Single session, user | 64 | 64 | 100.0% |
 | Abstention | 30 | 30 | 100.0% |
-| Single session, preference | 30 | 29 | 96.7% |
+| Knowledge update | 72 | 71 | 98.6% |
 | Temporal reasoning | 127 | 125 | 98.4% |
-| Multiple sessions | 121 | 117 | 96.7% |
+| Multiple sessions | 121 | 118 | 97.5% |
 | Single session, assistant | 56 | 54 | 96.4% |
+| Single session, preference | 30 | 28 | 93.3% |
 
 **LoCoMo by question type**
 
 | Type | Questions | Correct | Score |
 |---|---:|---:|---:|
 | Adversarial (not in the conversation) | 446 | 432 | 96.9% |
-| Single-hop | 841 | 799 | 95.0% |
+| Single-hop | 841 | 797 | 94.8% |
 | Open-domain | 96 | 88 | 91.7% |
 | Temporal | 321 | 289 | 90.0% |
-| Multi-hop | 282 | 231 | 81.9% |
+| Multi-hop | 282 | 234 | 83.0% |
+
+Excluding adversarial questions, Blimp scored 1,408 out of 1,540 (91.4%).
 
 ## Privacy
 
